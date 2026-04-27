@@ -1,0 +1,1407 @@
+/* ============================================================================
+   STYLES.CSS - HOJA DE ESTILOS RESPONSIVA EDUCATIVA
+   ============================================================================
+   Propósito: Demostrar técnicas avanzadas de CSS3 para diseño responsive,
+   incluyendo variables CSS, unidades relativas, media queries, Grid, Flexbox,
+   carrusel con scroll-snap y efectos visuales modernos.
+   
+   ÍNDICE DE SECCIONES:
+   1. VARIABLES CSS (:root)              → Colores, tipografías, espaciado
+   2. RESET Y ESTILOS BASE              → box-sizing, tipografía base
+   3. UTILIDADES Y COMPONENTES          → .container, .btn, .section-title
+   4. HEADER Y NAVEGACIÓN               → Nav desktop + nav móvil (hamburguesa)
+   5. SECCIONES PRINCIPALES             → Hero, Acerca, Proyectos
+   6. VIDEO INTERACTIVO                 → Overlay y botón play/pause
+   7. GALERÍA Y CARRUSEL                → CSS Scroll Snap + Grid responsivo
+   8. TABLA DE SERVICIOS                → Estilos semánticos de tabla
+   9. FORMULARIO DE CONTACTO            → Layout de formulario con Grid
+   10. FOOTER                           → Grid de columnas
+   11. DIALOGO DE BIENVENIDA            → Modal nativo
+   12. MEDIA QUERIES RESPONSIVAS        → Móvil, Tablet, Desktop
+   ============================================================================ */
+
+
+/* ============================================================================
+   1. VARIABLES CSS (:root)
+   ============================================================================
+   :root representa el elemento <html> con mayor especificidad.
+   Las Custom Properties (variables CSS) permiten:
+   - Centralizar valores reutilizables (colores, fuentes, espaciado)
+   - Cambiar temas fácilmente (modo oscuro/claro)
+   - Reducir repetición de código
+   
+   BUENA PRÁCTICA:
+   - Usar variables para TODO lo que se repita o pueda cambiar
+   - Nombrarlas descriptivamente: --color-primary, --space-md
+   ============================================================================ */
+:root {
+  /* --- Paleta de Colores Principal --- */
+  --color-primary:     #2563eb;   /* Azul vibrante - color de marca */
+  --color-primary-dark:#1d4ed8;   /* Variante oscura para hover */
+  --color-secondary:   #7c3aed;   /* Púrpura - color de acento */
+  --color-accent:      #06b6d4;   /* Cyan - detalles y resaltados */
+  
+  /* --- Colores de Superficie --- */
+  --color-bg:          #f8fafc;   /* Fondo general muy claro */
+  --color-bg-alt:      #ffffff;   /* Fondo de tarjetas y secciones alternas */
+  --color-bg-dark:     #1e293b;   /* Fondo oscuro (header, footer) */
+  --color-bg-section:  #f1f5f9;   /* Fondo para secciones alternadas */
+  
+  /* --- Colores de Texto --- */
+  --color-text:        #334155;   /* Texto principal (gris oscuro) */
+  --color-text-light:  #64748b;   /* Texto secundario/descriptivo */
+  --color-text-white:  #ffffff;   /* Texto sobre fondos oscuros */
+  
+  /* --- Tipografía --- */
+  --font-main:         'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  /* 
+   * system-ui: usa la fuente nativa del sistema operativo del usuario
+   * -apple-system: fuente San Francisco en dispositivos Apple
+   * Segoe UI: fuente nativa de Windows
+   * Esto garantiza máxima legibilidad sin necesidad de descargar fuentes externas
+   */
+  --font-size-xs:      clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);   /* 12-14px */
+  --font-size-sm:      clamp(0.875rem, 0.8rem + 0.25vw, 1rem);      /* 14-16px */
+  --font-size-base:    clamp(1rem, 0.9rem + 0.5vw, 1.125rem);       /* 16-18px */
+  --font-size-lg:      clamp(1.125rem, 1rem + 0.625vw, 1.5rem);     /* 18-24px */
+  --font-size-xl:      clamp(1.5rem, 1.2rem + 1.5vw, 2.5rem);       /* 24-40px */
+  --font-size-xxl:     clamp(2rem, 1.5rem + 2.5vw, 3.5rem);         /* 32-56px */
+  /* 
+   * clamp(min, preferred, max): función CSS responsiva
+   * - min: valor mínimo garantizado (útil en pantallas pequeñas)
+   * - preferred: valor ideal (usualmente con vw o %)
+   * - max: valor máximo permitido (evita texto gigante en pantallas enormes)
+   */
+  
+  /* --- Espaciado (sistema 8px) --- */
+  --space-xs:  0.5rem;    /* 8px  */
+  --space-sm:  1rem;      /* 16px */
+  --space-md:  1.5rem;    /* 24px */
+  --space-lg:  2.5rem;    /* 40px */
+  --space-xl:  4rem;      /* 64px */
+  --space-xxl: 6rem;      /* 96px */
+  /* 
+   * Usar rem en vez de px para espaciado permite que todo escale
+   * proporcionalmente cuando el usuario cambia el tamaño de fuente base
+   * en su navegador (accesibilidad).
+   */
+  
+  /* --- Layout --- */
+  --container-max:     1200px;     /* Ancho máximo del contenido */
+  --container-padding: clamp(1rem, 5vw, 3rem);  /* Padding lateral responsivo */
+  --radius-sm:         0.5rem;     /* 8px  - bordes ligeramente redondeados */
+  --radius-md:         1rem;       /* 16px - bordes moderadamente redondeados */
+  --radius-lg:         1.5rem;     /* 24px - bordes muy redondeados */
+  --shadow-sm:         0 1px 3px rgba(0,0,0,0.1);
+  --shadow-md:         0 4px 12px rgba(0,0,0,0.15);
+  --shadow-lg:         0 12px 32px rgba(0,0,0,0.2);
+  --shadow-card:       0 2px 8px rgba(37, 99, 235, 0.08);
+  --transition-fast:   0.2s ease;
+  --transition-base:   0.3s ease;
+}
+
+
+/* ============================================================================
+   2. RESET Y ESTILOS BASE
+   ============================================================================
+   El "box-sizing: border-box" es la técnica más importante del modelo de caja.
+   Por defecto, width/height solo definen el contenido. Con border-box,
+   width/height incluyen padding y border, haciendo los cálculos de layout
+   mucho más predecibles e intuitivos.
+   ============================================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;  /* Padding y border NO aumentan el ancho total */
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* 
+   * font-size: 62.5% establece 1rem = 10px (asumiendo 16px base del navegador).
+   * Esto facilita cálculos mentales: 1.6rem = 16px, 2.4rem = 24px.
+   * Sin embargo, el usuario puede haber configurado un tamaño base diferente
+   * por accesibilidad, por lo que es mejor respetar su preferencia.
+   * ALTERNATIVA RESPONSIVA: dejamos el tamaño base del usuario y usamos rem directamente.
+   */
+  font-size: 100%;  /* Respeta la preferencia del usuario */
+  scroll-behavior: smooth;  /* Desplazamiento suave al hacer clic en anclas */
+}
+
+body {
+  font-family: var(--font-main);
+  font-size: var(--font-size-base);
+  line-height: 1.6;  /* Interlineado relativo al tamaño de fuente */
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  /* 
+   * Unidades de viewport (vw/vh) para elementos de pantalla completa:
+   * - vw: 1% del ancho de la ventana
+   * - vh: 1% del alto de la ventana
+   * - vmin/vmax: el menor/mayor entre vw y vh
+   */
+  min-height: 100vh;  /* Garantiza que el body ocupe al menos toda la pantalla */
+}
+
+/* Tipografía base para todos los encabezados */
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* Links base: sin subrayado por defecto, color heredado */
+a {
+  text-decoration: none;
+  color: var(--color-primary);
+  transition: color var(--transition-fast);
+}
+
+/* 
+ * HOVER EN ENLACES: pseudo-clase :hover
+ * Se activa cuando el puntero del mouse está sobre el elemento.
+ * BUENA PRÁCTICA: usar transiciones para que el cambio sea suave.
+ */
+a:hover {
+  color: var(--color-secondary);
+  text-decoration: underline;
+}
+
+/* Listas: eliminar bullets solo cuando son navegación */
+ul, ol {
+  list-style: none;
+}
+
+/* Imágenes responsivas por defecto */
+img {
+  max-width: 100%;   /* Nunca excede el ancho de su contenedor */
+  height: auto;      /* Mantiene la proporción de aspecto */
+  display: block;    /* Elimina espacio fantasma debajo de la imagen */
+}
+
+/* Tablas: colapsar bordes para un diseño más limpio */
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+
+/* ============================================================================
+   3. UTILIDADES Y COMPONENTES REUTILIZABLES
+   ============================================================================
+   Patrón "utility-first": clases pequeñas y reutilizables que hacen
+   una sola cosa bien. Se combinan en el HTML para construir componentes.
+   ============================================================================ */
+
+/* 
+ * .container: centra el contenido y limita su ancho máximo.
+ * margin-left/right: auto centra horizontalmente un elemento block.
+ * width: 100% permite que se encoja en pantallas pequeñas.
+ */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--container-padding);
+  padding-right: var(--container-padding);
+}
+
+/* 
+ * Títulos de sección: estilo consistente para todos los h2 principales.
+ * text-align: center para jerarquía visual simétrica.
+ * margin-bottom con rem para espaciado proporcional al texto.
+ */
+.section-title {
+  font-size: var(--font-size-xl);
+  text-align: center;
+  margin-bottom: var(--space-sm);
+  color: var(--color-text);
+}
+
+.section-subtitle {
+  font-size: var(--font-size-sm);
+  text-align: center;
+  color: var(--color-text-light);
+  margin-bottom: var(--space-lg);
+}
+
+/* 
+ * Sistema de Botones:
+ * display: inline-block permite padding y margin manteniendo el elemento en línea.
+ * cursor: pointer indica interactividad.
+ * border: none elimina estilos por defecto del navegador.
+ * transition: all... aplica animación suave a cualquier propiedad cambiada.
+ */
+.btn {
+  display: inline-block;
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  text-align: center;
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  text-decoration: none;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-text-white);
+  border-color: var(--color-primary);
+}
+
+/* 
+ * HOVER en botón: transformación visual con sombra.
+ * transform: translateY(-2px) eleva ligeramente el botón.
+ * box-shadow añade profundidad simulando elevación.
+ */
+.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  text-decoration: none;
+  color: var(--color-text-white);
+}
+
+.btn-secondary {
+  background-color: var(--color-secondary);
+  color: var(--color-text-white);
+  border-color: var(--color-secondary);
+}
+
+.btn-secondary:hover {
+  background-color: #6d28d9;
+  border-color: #6d28d9;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  text-decoration: none;
+  color: var(--color-text-white);
+}
+
+/* Botón outline: fondo transparente con borde coloreado */
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.btn-outline:hover {
+  background-color: var(--color-primary);
+  color: var(--color-text-white);
+  text-decoration: none;
+}
+
+
+/* ============================================================================
+   4. HEADER Y NAVEGACIÓN
+   ============================================================================
+   Flexbox para alinear logo y nav horizontalmente.
+   En móvil (media query abajo) se convierte a columna.
+   ============================================================================ */
+.site-header {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-white);
+  padding: var(--space-sm) 0;
+  position: sticky;       /* Se mantiene visible al hacer scroll */
+  top: 0;
+  z-index: 100;           /* Asegura que quede por encima de otros elementos */
+  box-shadow: var(--shadow-sm);
+}
+
+.header-container {
+  display: flex;          /* Modelo de caja flexible para alineación horizontal */
+  justify-content: space-between; /* Logo a la izquierda, nav a la derecha */
+  align-items: center;    /* Alineación vertical centrada */
+  flex-wrap: wrap;        /* Permite que los elementos pasen a nueva línea si no caben */
+}
+
+.logo {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-white);
+  margin: 0;
+}
+
+/* 
+ * Navegación principal:
+ * La lista usa flexbox para items horizontales con espacio entre ellos.
+ */
+.nav-list {
+  display: flex;
+  gap: var(--space-md);  /* Espacio entre items moderno, reemplaza margin-right */
+  align-items: center;
+}
+
+.nav-list a {
+  color: var(--color-text-white);
+  font-weight: 500;
+  padding: var(--space-xs) 0;
+  position: relative;
+}
+
+/* 
+ * Efecto hover en nav: línea inferior animada.
+ * ::after crea un pseudo-elemento después del contenido del enlace.
+ * scaleX(0) → scaleX(1) crea la animación de "crecimiento" de la línea.
+ */
+.nav-list a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-accent);
+  transform: scaleX(0);           /* Inicialmente invisible */
+  transform-origin: left;         /* La animación sale desde la izquierda */
+  transition: transform var(--transition-base);
+}
+
+.nav-list a:hover::after {
+  transform: scaleX(1);           /* Totalmente visible en hover */
+}
+
+.nav-list a:hover {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+/* 
+ * Botón hamburguesa: oculto en desktop, visible en móvil.
+ * Se controla con display:none aquí y display:block en media query móvil.
+ */
+.nav-toggle {
+  display: none;          /* Oculto por defecto (desktop) */
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--space-xs);
+}
+
+.hamburger-bar {
+  display: block;
+  width: 24px;
+  height: 3px;
+  background-color: var(--color-text-white);
+  border-radius: 2px;
+  transition: all var(--transition-fast);
+}
+
+
+/* ============================================================================
+   5. SECCIONES PRINCIPALES
+   ============================================================================ */
+
+/* --- HERO --- */
+.hero-section {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  color: var(--color-text-white);
+  padding: var(--space-xxl) 0;
+  text-align: center;
+}
+
+.hero-content h2 {
+  font-size: var(--font-size-xxl);
+  color: var(--color-text-white);
+  margin-bottom: var(--space-md);
+}
+
+.hero-content p {
+  font-size: var(--font-size-lg);
+  max-width: 700px;
+  margin: 0 auto var(--space-lg);
+  opacity: 0.95;
+}
+
+/* --- SECCIÓN ACERCA --- */
+.about-section {
+  padding: var(--space-xl) 0;
+  background-color: var(--color-bg-alt);
+}
+
+/* 
+ * Grid de 2 columnas para contenido + sidebar.
+ * grid-template-columns: fracciones del espacio disponible.
+ * 2fr = el doble de espacio que 1fr.
+ * gap: espacio entre celdas del grid (reemplaza margin en layouts de grid).
+ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+
+.about-article {
+  background: var(--color-bg-alt);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  border: 1px solid #e2e8f0;
+}
+
+.about-article h3 {
+  margin-bottom: var(--space-sm);
+  color: var(--color-primary);
+}
+
+.about-article p {
+  margin-bottom: var(--space-md);
+}
+
+.about-sidebar {
+  background: linear-gradient(135deg, var(--color-accent), var(--color-primary));
+  color: var(--color-text-white);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+}
+
+.about-sidebar h3 {
+  color: var(--color-text-white);
+  margin-bottom: var(--space-sm);
+}
+
+.about-sidebar p {
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+}
+
+/* --- DEMO TOGGLE (Ocultar/Mostrar) --- */
+.toggle-demo {
+  background: var(--color-bg-section);
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.toggle-demo h3 {
+  margin-bottom: var(--space-sm);
+  color: var(--color-secondary);
+}
+
+.toggle-demo > p {
+  margin-bottom: var(--space-md);
+  color: var(--color-text-light);
+}
+
+/* 
+ * Panel que se oculta/muestra con JavaScript.
+ * La clase .hidden se añade/elimina mediante classList.toggle().
+ * max-height con transition permite animación de altura suave.
+ */
+.toggle-panel {
+  margin-top: var(--space-md);
+  padding: var(--space-md);
+  background: var(--color-bg-alt);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--color-accent);
+  text-align: left;
+  box-shadow: var(--shadow-card);
+  /* 
+   * Transición suave al mostrar/ocultar.
+   * IMPORTANTE: max-height debe ser mayor que el contenido real.
+   */
+  max-height: 500px;
+  overflow: hidden;
+  transition: max-height var(--transition-base), opacity var(--transition-base), padding var(--transition-base);
+}
+
+/* 
+ * Clase que JavaScript alterna para ocultar el panel.
+ * max-height: 0 colapsa el elemento.
+ * opacity: 0 lo hace invisible (pero la transición lo anima).
+ */
+.toggle-panel.hidden {
+  max-height: 0;
+  opacity: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-top: 0;
+}
+
+.toggle-panel h4 {
+  color: var(--color-primary);
+  margin-bottom: var(--space-xs);
+}
+
+.toggle-panel p {
+  margin-bottom: var(--space-sm);
+  font-size: var(--font-size-sm);
+}
+
+.toggle-panel ul {
+  list-style: disc inside;
+  margin-left: var(--space-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-light);
+}
+
+.toggle-panel li {
+  margin-bottom: var(--space-xs);
+}
+
+
+/* --- SECCIÓN PROYECTOS --- */
+.projects-section {
+  padding: var(--space-xl) 0;
+  background-color: var(--color-bg-section);
+}
+
+/* 
+ * GRID DE PROYECTOS:
+ * repeat(auto-fit, minmax(300px, 1fr)) es el patrón "responsive automático".
+ * - auto-fit: crea tantas columnas como quepan.
+ * - minmax(300px, 1fr): cada columna mide al menos 300px, y se expande igual.
+ * PERO el usuario pidió media queries explícitas, así que usamos repeat(3, 1fr)
+ * y modificamos en las media queries de abajo.
+ */
+.projects-grid {
+  display: grid;
+  /* DESKTOP: 3 columnas iguales */
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+.project-card {
+  background: var(--color-bg-alt);
+  border-radius: var(--radius-lg);
+  overflow: hidden;         /* Oculta contenido que sobresalga del borde redondeado */
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+/* 
+ * Hover en tarjeta: elevación con sombra más pronunciada.
+ * Efecto "levitar" común en interfaces modernas.
+ */
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+.project-figure {
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 
+ * Imágenes con sombra y borde redondeado (como se pidió):
+ * box-shadow: sombra externa que da profundidad.
+ * border-radius: esquinas redondeadas.
+ * object-fit: cover asegura que la imagen llene el espacio sin distorsionarse.
+ */
+.project-figure img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;        /* Cubre el espacio manteniendo proporciones */
+  transition: transform var(--transition-base);
+}
+
+.project-card:hover .project-figure img {
+  transform: scale(1.05);   /* Zoom sutil en hover */
+}
+
+figcaption {
+  padding: var(--space-xs) var(--space-sm);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-light);
+  background: rgba(0,0,0,0.05);
+  text-align: center;
+}
+
+.project-body {
+  padding: var(--space-md);
+}
+
+.project-body h3 {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-xs);
+  color: var(--color-primary);
+}
+
+.project-body p {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-light);
+}
+
+
+/* ============================================================================
+   6. VIDEO INTERACTIVO
+   ============================================================================
+   Contenedor con posicionamiento relativo para que el botón overlay
+   se posicione absolutamente respecto a este contenedor.
+   ============================================================================ */
+.video-section {
+  padding: var(--space-xl) 0;
+  background-color: var(--color-bg-alt);
+}
+
+.video-wrapper {
+  position: relative;         /* Contexto de posicionamiento para elementos hijos absolutos */
+  max-width: 800px;
+  margin: 0 auto;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  background: #000;
+}
+
+.demo-video {
+  width: 100%;
+  height: auto;
+  display: block;
+  /* 
+   * El video nativo tiene controles que ocultamos para usar nuestro botón custom.
+   * En algunos navegadores es necesario forzar la ocultación.
+   */
+}
+
+/* 
+ * Botón overlay: posicionado absolutamente sobre el video.
+ * top: 50%, left: 50% + transform: translate(-50%, -50%) centra perfectamente
+ * el botón sin importar su tamaño.
+ */
+.video-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.75);
+  color: var(--color-text-white);
+  border: 3px solid var(--color-text-white);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md) var(--space-lg);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  transition: opacity var(--transition-base), transform var(--transition-base);
+  z-index: 10;
+}
+
+.video-play-btn:hover {
+  background: rgba(37, 99, 235, 0.9);
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+/* 
+ * Clase que JavaScript añade cuando el video se reproduce.
+ * opacity: 0 lo hace invisible (pero sigue siendo clickeable si no se usa pointer-events).
+ * pointer-events: none permite clics "a través" del botón transparente hacia el video.
+ */
+.video-play-btn.playing {
+  opacity: 0;
+  pointer-events: none;       /* Permite interactuar con el video debajo */
+}
+
+.play-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.play-text {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.video-caption {
+  text-align: center;
+  margin-top: var(--space-md);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-light);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+/* ============================================================================
+   7. GALERÍA Y CARRUSEL
+   ============================================================================
+   Implementación de carrusel pura con CSS usando scroll-snap.
+   No requiere librerías externas como Flickity o Swiper.
+   ============================================================================ */
+.gallery-section {
+  padding: var(--space-xl) 0;
+  background-color: var(--color-bg-section);
+}
+
+.carousel-container {
+  margin-bottom: var(--space-xl);
+}
+
+.carousel-container h3 {
+  text-align: center;
+  margin-bottom: var(--space-md);
+  color: var(--color-secondary);
+}
+
+/* 
+ * CARRUSEL CON CSS SCROLL SNAP:
+ * 
+ * El contenedor tiene overflow-x: auto para permitir desplazamiento horizontal.
+ * scroll-snap-type: x mandatory fuerza que el scroll se "anime" (snap)
+ * a cada diapositiva, creando el efecto de carrusel.
+ * 
+ * - x: snap horizontal
+ * - mandatory: el navegador DEBE posicionar el snap (vs proximity que es más suave)
+ * -webkit-overflow-scrolling: touch: scroll suave en iOS Safari
+ */
+.carousel-track {
+  display: flex;
+  gap: var(--space-md);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;          /* Activar snap horizontal obligatorio */
+  -webkit-overflow-scrolling: touch;      /* Scroll nativo suave en móviles iOS */
+  scrollbar-width: thin;                   /* Scrollbar delgada en Firefox */
+  scrollbar-color: var(--color-primary) var(--color-bg);
+  padding-bottom: var(--space-sm);
+}
+
+/* Personalización de scrollbar para WebKit (Chrome, Safari, Edge) */
+.carousel-track::-webkit-scrollbar {
+  height: 8px;
+}
+
+.carousel-track::-webkit-scrollbar-track {
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+}
+
+.carousel-track::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: var(--radius-sm);
+}
+
+/* 
+ * Cada diapositiva ocupa un porcentaje del viewport ancho.
+ * scroll-snap-align: center fuerza que el scroll se centre en esta diapositiva.
+ * flex-shrink: 0 evita que las diapositivas se encojan y se amontonen.
+ */
+.carousel-slide {
+  flex: 0 0 80%;                          /* No crece, no encoge, base 80% del contenedor */
+  max-width: 600px;
+  scroll-snap-align: center;              /* El scroll se centra en esta slide */
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  background: var(--color-bg-alt);
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+}
+
+.carousel-slide figcaption {
+  padding: var(--space-sm);
+  text-align: center;
+  font-weight: 600;
+  color: var(--color-text);
+  background: var(--color-bg-alt);
+}
+
+/* Controles del carrusel */
+.carousel-controls {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.carousel-btn {
+  background: var(--color-primary);
+  color: var(--color-text-white);
+  border: none;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-weight: 600;
+  transition: background var(--transition-fast);
+}
+
+.carousel-btn:hover {
+  background: var(--color-primary-dark);
+}
+
+/* Título del grid de galería */
+.gallery-grid-title {
+  text-align: center;
+  margin-bottom: var(--space-md);
+  color: var(--color-secondary);
+}
+
+/* 
+ * GRID DE GALERÍA:
+ * Desktop: 4 columnas.
+ * Se modifica en media queries a 3 (tablet) y 2 (móvil).
+ */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-sm);
+}
+
+.gallery-item {
+  margin: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+/* 
+ * Sombra en imágenes y borde redondeado (pedido explícitamente):
+ * Las imágenes dentro de .gallery-item heredan el border-radius del contenedor
+ * y tienen sombra aplicada al contenedor figure.
+ */
+.gallery-item:hover {
+  transform: scale(1.03);
+  box-shadow: var(--shadow-md);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  /* 
+   * border-radius en la imagen también por si el contenedor falla,
+   * pero preferimos aplicarlo al figure para consistencia.
+   */
+  border-radius: var(--radius-md);
+}
+
+
+/* ============================================================================
+   8. TABLA DE SERVICIOS
+   ============================================================================
+   Estilos semánticos que mejoran la legibilidad sin perder la estructura de datos.
+   ============================================================================ */
+.services-section {
+  padding: var(--space-xl) 0;
+  background-color: var(--color-bg-alt);
+}
+
+.services-table {
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--color-bg-alt);
+  border-radius: var(--radius-lg);
+  overflow: hidden;           /* Para que los bordes redondeados afecten a la tabla */
+  box-shadow: var(--shadow-card);
+}
+
+/* Caption: título descriptivo de la tabla */
+caption {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-light);
+  padding: var(--space-sm);
+  caption-side: top;          /* Posición arriba de la tabla */
+  text-align: center;
+}
+
+/* Encabezados de tabla */
+thead th {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  color: var(--color-text-white);
+  padding: var(--space-sm) var(--space-md);
+  font-weight: 600;
+  text-align: left;
+  font-size: var(--font-size-sm);
+}
+
+/* Celdas de datos */
+tbody td,
+tbody th[scope="row"] {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid #e2e8f0;
+  font-size: var(--font-size-sm);
+}
+
+/* 
+ * th[scope="row"]: celdas de encabezado de fila.
+ * Font-weight bold para distinguirlas de las celdas de datos td.
+ */
+tbody th[scope="row"] {
+  font-weight: 600;
+  color: var(--color-text);
+  background: #f8fafc;
+  text-align: left;
+}
+
+/* Efecto zebra en filas: fondo alternado para mejor legibilidad */
+tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+/* Hover en fila: resalta la fila bajo el cursor */
+tbody tr:hover {
+  background: #e0f2fe;
+  transition: background var(--transition-fast);
+}
+
+/* Footer de tabla (precios) */
+tfoot {
+  background: var(--color-bg-dark);
+  color: var(--color-text-white);
+  font-weight: 700;
+}
+
+tfoot th,
+tfoot td {
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--font-size-sm);
+}
+
+
+/* ============================================================================
+   9. FORMULARIO DE CONTACTO
+   ============================================================================
+   Layout con CSS Grid para filas de campos.
+   Uso de fieldset para agrupación semántica.
+   ============================================================================ */
+.contact-section {
+  padding: var(--space-xl) 0;
+  background-color: var(--color-bg-section);
+}
+
+.contact-form {
+  max-width: 800px;
+  margin: 0 auto;
+  background: var(--color-bg-alt);
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+/* 
+ * FIELDSET: agrupación de campos relacionados.
+ * El reset de * elimina el borde por defecto; lo restauramos sutilmente.
+ */
+.form-group {
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+/* Legend: título del grupo de campos */
+legend {
+  font-weight: 700;
+  color: var(--color-primary);
+  padding: 0 var(--space-xs);
+  font-size: var(--font-size-base);
+}
+
+/* 
+ * Fila de formulario: 2 columnas en desktop.
+ * Se apilan en móvil mediante media query.
+ */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+/* 
+ * LABEL: elemento semántico esencial para accesibilidad.
+ * El atributo "for" vincula el label con el input por ID.
+ * Los lectores de pantalla anuncian el label al enfocar el input.
+ */
+.form-field label {
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+/* 
+ * INPUT, SELECT, TEXTAREA: estilos unificados.
+ * width: 100% para que ocupen todo el ancho disponible del grid.
+ * display: block en inputs evita problemas de baseline alignment.
+ */
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: var(--space-xs) var(--space-sm);
+  border: 2px solid #e2e8f0;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-main);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  background: var(--color-bg);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+/* 
+ * :focus: estado cuando el elemento tiene el foco del teclado/ratón.
+ * outline: none elimina el borde azul por defecto del navegador.
+ * Reemplazamos con border-color y box-shadow más estilizados.
+ * ACCESIBILIDAD: siempre debe haber algún indicador visual de foco.
+ */
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  background: var(--color-bg-alt);
+}
+
+/* Estilo para campos inválidos (validación nativa del navegador) */
+.form-field input:invalid:not(:placeholder-shown) {
+  border-color: #ef4444;
+}
+
+.form-field textarea {
+  resize: vertical;       /* Permite redimensionar solo verticalmente */
+  min-height: 120px;
+}
+
+/* RANGE input: slider de presupuesto */
+input[type="range"] {
+  cursor: pointer;
+}
+
+.range-output {
+  font-weight: 700;
+  color: var(--color-primary);
+  font-size: var(--font-size-lg);
+}
+
+/* Grupos de checkbox y radio */
+.checkbox-group,
+.radio-group {
+  margin-top: var(--space-md);
+}
+
+.checkbox-options,
+.radio-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: var(--space-xs);
+}
+
+.checkbox-label,
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-weight: 400;
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+}
+
+.checkbox-label input,
+.radio-label input {
+  width: auto;            /* Ancho automático para inputs inline */
+  accent-color: var(--color-primary);  /* Color del check/radio en navegadores modernos */
+}
+
+/* Acciones del formulario: botones alineados */
+.form-actions {
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+
+/* ============================================================================
+   10. FOOTER
+   ============================================================================ */
+.site-footer {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-white);
+  padding: var(--space-xl) 0 var(--space-md);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.footer-col h3 {
+  color: var(--color-accent);
+  font-size: var(--font-size-base);
+  margin-bottom: var(--space-sm);
+}
+
+.footer-col p,
+.footer-links li {
+  font-size: var(--font-size-sm);
+  color: #94a3b8;
+  line-height: 1.8;
+}
+
+.footer-links a {
+  color: #94a3b8;
+  transition: color var(--transition-fast);
+}
+
+.footer-links a:hover {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.footer-address {
+  text-align: center;
+  border-top: 1px solid #334155;
+  padding-top: var(--space-md);
+  font-style: normal;       /* ADDRESS por defecto es cursiva; la restauramos */
+  font-size: var(--font-size-sm);
+  color: #64748b;
+}
+
+
+/* ============================================================================
+   11. DIÁLOGO DE BIENVENIDA (Modal)
+   ============================================================================ */
+.welcome-dialog {
+  border: none;
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  max-width: 500px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  background: var(--color-bg-alt);
+}
+
+/* Fondo oscuro semitransparente cuando el dialog está abierto */
+.welcome-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);   /* Efecto de desenfoque al fondo (moderno) */
+}
+
+.welcome-dialog h2 {
+  color: var(--color-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.welcome-dialog p {
+  color: var(--color-text-light);
+  margin-bottom: var(--space-lg);
+  line-height: 1.6;
+}
+
+
+/* ============================================================================
+   12. MEDIA QUERIES RESPONSIVAS
+   ============================================================================
+   Las media queries aplican estilos condicionales según el ancho de pantalla.
+   
+   PUNTOS DE RUPTURA (breakpoints):
+   - Mobile First: los estilos de arriba son para desktop.
+   - max-width: 768px  → Tablets y móviles (pantallas medianas/pequeñas)
+   - max-width: 480px  → Móviles pequeños exclusivamente
+   
+   ESTRATEGIA: 
+   Aunque esta hoja es "desktop-first" (estilos base para grande, luego override),
+   la tendencia moderna es "mobile-first" (base para móvil, luego min-width).
+   Para tu examen, entiende ambos enfoques.
+   ============================================================================ */
+
+
+/* ============================================================================
+   TABLET: max-width 768px
+   ============================================================================
+   Aplica a tablets y dispositivos de pantalla mediana.
+   
+   CAMBIOS:
+   - Proyectos: de 3 columnas a 2 columnas
+   - Galería: de 4 columnas a 3 columnas
+   - Formulario: campos de 2 columnas a 1 columna apilada
+   ============================================================================ */
+@media screen and (max-width: 768px) {
+  
+  /* --- Proyectos: 2 columnas --- */
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  /* --- Galería: 3 columnas --- */
+  .gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  /* --- Formulario: apilar campos --- */
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+  }
+  
+  /* --- Footer: 2 columnas --- */
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  /* --- Acerca: apilar contenido --- */
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  /* --- Hero: reducir padding --- */
+  .hero-section {
+    padding: var(--space-xl) 0;
+  }
+  
+  /* Diapositivas del carrusel más anchas en tablet */
+  .carousel-slide {
+    flex: 0 0 85%;
+  }
+}
+
+
+/* ============================================================================
+   MÓVIL: max-width 480px
+   ============================================================================
+   Aplica a smartphones y pantallas pequeñas.
+   
+   CAMBIOS:
+   - Header: navegación en columna (menú hamburguesa)
+   - Proyectos: de 2 columnas a 1 columna
+   - Galería: de 3 columnas a 2 columnas
+   - Tabla: scroll horizontal si no cabe
+   - Footer: 1 columna
+   ============================================================================ */
+@media screen and (max-width: 480px) {
+  
+  /* --- Navegación móvil --- */
+  .nav-toggle {
+    display: flex;          /* Mostrar botón hamburguesa */
+  }
+  
+  /* 
+   * .nav-list con la clase .active (añadida por JS al clicar hamburguesa)
+   * muestra el menú. Sin .active está oculto en móvil.
+   * 
+   * Técnica "adaptive": el menú se oculta en móvil y se muestra con JS.
+   * En desktop (fuera de media query) siempre está visible.
+   */
+  .nav-list {
+    display: none;          /* Oculto por defecto en móvil */
+    flex-direction: column; /* Items en columna vertical */
+    width: 100%;
+    gap: var(--space-xs);
+    padding-top: var(--space-sm);
+    border-top: 1px solid #334155;
+    margin-top: var(--space-sm);
+  }
+  
+  /* 
+   * Esta clase se añade/elimina con JavaScript al pulsar la hamburguesa.
+   * display: flex !important fuerza la visibilidad sobre el display:none de arriba.
+   */
+  .nav-list.active {
+    display: flex !important;
+  }
+  
+  .nav-list li {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .nav-list a {
+    display: block;
+    padding: var(--space-xs);
+  }
+  
+  /* --- Proyectos: 1 columna --- */
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  /* --- Galería: 2 columnas --- */
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  /* --- Footer: 1 columna --- */
+  .footer-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: var(--space-md);
+  }
+  
+  /* --- Tabla: scroll horizontal si no cabe --- */
+  .services-section .container {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  
+  .services-table {
+    display: block;
+    overflow-x: auto;       /* Scroll horizontal si la tabla es ancha */
+    white-space: nowrap;    /* Evita que el texto se rompa */
+    border-radius: 0;
+    box-shadow: none;
+  }
+  
+  /* --- Botones de formulario: apilados --- */
+  .form-actions {
+    flex-direction: column;
+  }
+  
+  .form-actions .btn {
+    width: 100%;
+  }
+  
+  /* --- Diálogo de bienvenida: pantalla completa en móvil --- */
+  .welcome-dialog {
+    max-width: 90vw;
+    padding: var(--space-lg);
+    margin: auto;
+  }
+  
+  /* Carrusel: diapositivas más anchas en móvil (casi pantalla completa) */
+  .carousel-slide {
+    flex: 0 0 90%;
+  }
+  
+  .carousel-slide img {
+    height: 220px;
+  }
+}
+
+
+/* ============================================================================
+   UTILIDADES ADICIONALES
+   ============================================================================ */
+
+/* 
+ * Visually hidden: oculta un elemento visualmente pero mantiene su
+ * accesibilidad para lectores de pantalla.
+ * Útil para labels que no necesitas mostrar pero sí que sean leídos.
+ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

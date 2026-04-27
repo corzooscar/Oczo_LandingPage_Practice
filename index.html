@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="es">
+<!--
+  ============================================================================
+  PLANTILLA EDUCATIVA - LANDING PAGE SEMÁNTICA
+  ============================================================================
+  Propósito: Demostrar el uso correcto de etiquetas semánticas de HTML5
+  y servir como plantilla de estudio para examen de desarrollo web.
+  
+  Estructura semántica incluida:
+  - <header>      : Encabezado principal con logo y navegación
+  - <nav>         : Menú de navegación principal
+  - <main>        : Contenido principal de la página
+  - <section>     : Secciones temáticas agrupadas
+  - <article>     : Contenido independiente y auto-contenido
+  - <aside>       : Contenido tangencial o lateral
+  - <footer>      : Pie de página con información del sitio
+  - <figure>      : Contenedor de imágenes con leyenda
+  - <figcaption>  : Leyenda descriptiva de una figura
+  - <form>        : Formulario de contacto con validación
+  - <table>       : Tabla de datos estructurada
+  - <video>       : Reproductor de video con controles custom
+  - <dialog>      : Modal nativo para mensaje de bienvenida
+  ============================================================================
+-->
+
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport: esencial para el diseño responsive en móviles -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plantilla Examen - Landing Page Semántica</title>
+  <!-- Hoja de estilos externa: separación de responsabilidades (estructura vs presentación) -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- ============================================================================
+       DIALOGO DE BIENVENIDA (Modal nativo HTML5)
+       Se activa automáticamente con JavaScript al cargar la página.
+       Uso de <dialog>: elemento semántico para ventanas modales sin necesidad
+       de divs con z-index complicados.
+       ============================================================================ -->
+  <dialog id="welcomeDialog" class="welcome-dialog">
+    <h2>¡Bienvenido a nuestra Landing Page!</h2>
+    <p>Esta es una plantilla educativa diseñada para tu examen de mañana.
+      Incluye semántica HTML5 completa, responsividad avanzada y funciones JavaScript explicadas.</p>
+    <button id="closeDialogBtn" class="btn btn-primary">Entendido, ¡empecemos!</button>
+  </dialog>
+
+  <!-- ============================================================================
+       HEADER: Encabezado principal del sitio
+       Contiene el logo/branding y la navegación principal.
+       Es la cabecera introductoria del documento o de una sección.
+       ============================================================================ -->
+  <header class="site-header">
+    <div class="container header-container">
+      <!-- Logo del sitio usando un heading semántico -->
+      <h1 class="logo">🎓 ExamenWeb</h1>
+      
+      <!-- ============================================================================
+           NAV: Navegación principal
+           Contiene los enlaces de navegación del sitio.
+           En móvil se transforma a columna mediante CSS (media query).
+           ============================================================================ -->
+      <nav class="main-nav" id="mainNav">
+        <!-- Botón hamburguesa: solo visible en móvil, controlado por JS -->
+        <button class="nav-toggle" id="navToggle" aria-label="Abrir menú de navegación">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+        
+        <!-- Lista de navegación semántica -->
+        <ul class="nav-list" id="navList">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#acerca">Acerca</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================================================
+       MAIN: Contenido principal del documento
+       Solo debe existir UN <main> por página.
+       Agrupa el contenido central que no se repite en otras páginas del sitio.
+       ============================================================================ -->
+  <main>
+
+    <!-- ============================================================================
+         SECCIÓN HERO: Banner introductorio
+         Uso de section para agrupar contenido temáticamente relacionado.
+         Contiene un heading h2 (el h1 ya se usó en el header para el logo).
+         ============================================================================ -->
+    <section id="inicio" class="hero-section">
+      <div class="container">
+        <article class="hero-content">
+          <h2>Domina HTML, CSS y JavaScript</h2>
+          <p>Esta plantilla incluye todas las etiquetas semánticas, técnicas de responsividad
+             y funciones interactivas que necesitas para aprobar tu examen con excelencia.</p>
+          <a href="#proyectos" class="btn btn-primary">Ver Proyectos</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================================
+         SECCIÓN ACERCA DE: Contenido con toggle (ocultar/mostrar)
+         Demuestra el uso de article para contenido independiente,
+         y aside para información complementaria.
+         ============================================================================ -->
+    <section id="acerca" class="about-section">
+      <div class="container">
+        <h2 class="section-title">Acerca del Examen</h2>
+        
+        <!-- Grid de 2 columnas: artículo principal + barra lateral -->
+        <div class="about-grid">
+          
+          <!-- ARTICLE: Contenido principal auto-contenido e independiente -->
+          <article class="about-article">
+            <h3>Temas que Evalúa Esta Plantilla</h3>
+            <p id="aboutText">Este párrafo puede cambiar su contenido gracias a JavaScript.
+              Haz clic en el botón de la derecha para ver la magia del DOM en acción.
+              El DOM (Document Object Model) es la representación en árbol de tu documento HTML,
+              permitiendo a JavaScript acceder y modificar elementos en tiempo real.</p>
+            
+            <!-- Botón para cambiar contenido de texto (función JS #4) -->
+            <button id="changeTextBtn" class="btn btn-secondary">
+              Cambiar Contenido del Párrafo
+            </button>
+          </article>
+          
+          <!-- ASIDE: Contenido tangencial, relacionado pero no esencial -->
+          <aside class="about-sidebar">
+            <h3>Tip de Estudio</h3>
+            <p>Recuerda que <strong>&lt;article&gt;</strong> es para contenido que podría
+               distribuirse independientemente (ej: una noticia), mientras que
+               <strong>&lt;section&gt;</strong> agrupa contenido temáticamente relacionado.</p>
+          </aside>
+        </div>
+
+        <!-- ============================================================================
+             DEMOSTRACIÓN DE TOGGLE (Ocultar/Mostrar)
+             Función JS #1: Botón que alterna la visibilidad de un elemento.
+             ============================================================================ -->
+        <div class="toggle-demo">
+          <h3>Demo: Ocultar / Mostrar Elemento</h3>
+          <p>Haz clic en el botón para alternar la visibilidad del panel de información:</p>
+          <button id="toggleBtn" class="btn btn-secondary">Mostrar / Ocultar Info</button>
+          
+          <!-- Este div será el objetivo del toggle -->
+          <div id="togglePanel" class="toggle-panel">
+            <h4>¡Panel Secreto Revelado!</h4>
+            <p>Este panel demuestra la manipulación del atributo CSS <code>display</code>
+               mediante JavaScript. Se usa <strong>classList.toggle()</strong> para alternar
+               una clase CSS que define <code>display: none</code> versus <code>display: block</code>.</p>
+            <ul>
+              <li>classList.toggle() agrega la clase si no existe</li>
+              <li>classList.toggle() la elimina si ya existe</li>
+              <li>Es la forma más limpia de alternar estados visuales</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================================
+         SECCIÓN PROYECTOS: Grid responsivo de tarjetas
+         Layout de columnas: 3 en desktop, 2 en tablet, 1 en móvil.
+         Controlado mediante media queries en CSS.
+         ============================================================================ -->
+    <section id="proyectos" class="projects-section">
+      <div class="container">
+        <h2 class="section-title">Nuestros Proyectos</h2>
+        <p class="section-subtitle">Grid responsivo: 3 cols (desktop) → 2 cols (tablet) → 1 col (móvil)</p>
+        
+        <!-- 
+          Grid de proyectos usando CSS Grid Layout.
+          grid-template-columns controla el número de columnas.
+          Se adapta mediante media queries definidas en styles.css.
+        -->
+        <div class="projects-grid">
+          <!-- Cada artículo es un proyecto independiente (auto-contenido) -->
+          <article class="project-card">
+            <figure class="project-figure">
+              <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=400&h=300&fit=crop" alt="Código en pantalla representando HTML">
+              <figcaption>Proyecto HTML Semántico</figcaption>
+            </figure>
+            <div class="project-body">
+              <h3>Landing Semántica</h3>
+              <p>Uso correcto de header, nav, main, section, article, aside y footer.</p>
+            </div>
+          </article>
+          
+          <article class="project-card">
+            <figure class="project-figure">
+              <img src="https://images.unsplash.com/photo-1507721999472-8ed4421c4af2?w=400&h=300&fit=crop" alt="Diseño responsive en múltiples dispositivos">
+              <figcaption>Proyecto Responsive</figcaption>
+            </figure>
+            <div class="project-body">
+              <h3>Mobile First</h3>
+              <p>Media queries para adaptar layouts a móvil, tablet y escritorio.</p>
+            </div>
+          </article>
+          
+          <article class="project-card">
+            <figure class="project-figure">
+              <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400&h=300&fit=crop" alt="Editor de código JavaScript">
+              <figcaption>Proyecto Interactivo</figcaption>
+            </figure>
+            <div class="project-body">
+              <h3>DOM Interactivo</h3>
+              <p>Manipulación del DOM: eventos, estilos dinámicos y animaciones.</p>
+            </div>
+          </article>
+          
+          <article class="project-card">
+            <figure class="project-figure">
+              <img src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=400&h=300&fit=crop" alt="Formulario web moderno">
+              <figcaption>Proyecto Formularios</figcaption>
+            </figure>
+            <div class="project-body">
+              <h3>Forms Avanzados</h3>
+              <p>Formularios con validación nativa, inputs especializados y accesibilidad.</p>
+            </div>
+          </article>
+          
+          <article class="project-card">
+            <figure class="project-figure">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop" alt="Tablas de datos analíticos">
+              <figcaption>Proyecto Datos</figcaption>
+            </figure>
+            <div class="project-body">
+              <h3>Tablas Dinámicas</h3>
+              <p>Tablas semánticas con thead, tbody, tfoot y estilos CSS avanzados.</p>
+            </div>
+          </article>
+          
+          <article class="project-card">
+            <figure class="project-figure">
+              <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&h=300&fit=crop" alt="Galería de imágenes moderna">
+              <figcaption>Proyecto Galería</figcaption>
+            </figure>
+            <div class="project-body">
+              <h3>Galería Multimedia</h3>
+              <p>Carrusel de imágenes con CSS y controles de navegación JavaScript.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================================
+         SECCIÓN VIDEO INTERACTIVO
+         Función JS #3: Botón sobre video que alterna play/pause y su propia visibilidad.
+         ============================================================================ -->
+    <section id="video" class="video-section">
+      <div class="container">
+        <h2 class="section-title">Video Interactivo</h2>
+        <p class="section-subtitle">Haz clic en el botón central para reproducir o pausar</p>
+        
+        <!-- Contenedor del video con posicionamiento relativo para el botón overlay -->
+        <div class="video-wrapper">
+          <!-- 
+            Video nativo de HTML5 con atributos:
+            - controls: barra de controles nativa (oculta con CSS, usamos custom)
+            - loop: reproducción infinita
+            - muted: sin sonido (autoplay requiere muted en la mayoría de navegadores)
+            - poster: imagen de portada antes de reproducir
+          -->
+          <video id="demoVideo" class="demo-video" loop muted poster="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=800&h=450&fit=crop">
+            <!-- Video de muestra de naturaleza -->
+            <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
+            <!-- Fallback para navegadores sin soporte de video -->
+            Tu navegador no soporta el elemento <code>&lt;video&gt;</code>.
+          </video>
+          
+          <!-- 
+            Botón overlay: posicionado encima del video con position:absolute.
+            Se oculta al reproducir y vuelve al pausar.
+            Función JS #3 implementada en script.js.
+          -->
+          <button id="videoPlayBtn" class="video-play-btn" aria-label="Reproducir video">
+            <span class="play-icon">▶</span>
+            <span class="play-text">Reproducir</span>
+          </button>
+        </div>
+        
+        <p class="video-caption">Este componente usa <strong>position: relative</strong> en el contenedor
+           y <strong>position: absolute</strong> en el botón para superponerlo al video.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================================
+         SECCIÓN GALERÍA: Carrusel + Grid de imágenes
+         Función CSS: Carrusel implementado con CSS scroll-snap.
+         Grid responsivo: 4 cols (desktop) → 3 cols (tablet) → 2 cols (móvil).
+         ============================================================================ -->
+    <section id="galeria" class="gallery-section">
+      <div class="container">
+        <h2 class="section-title">Galería de Imágenes</h2>
+        <p class="section-subtitle">Carrusel CSS + Grid responsivo</p>
+        
+        <!-- -------------------------------------------------------------------------
+             CARRUSEL DE FOTOS: Implementación pura con CSS
+             Técnica: scroll-snap-type + scroll-snap-align para el comportamiento de "snap".
+             Controles de navegación con JavaScript (scrollIntoView).
+             ------------------------------------------------------------------------- -->
+        <div class="carousel-container">
+          <h3>Carrusel CSS (Scroll Snap)</h3>
+          
+          <!-- Área desplazable del carrusel -->
+          <div class="carousel-track" id="carouselTrack">
+            <!-- Cada diapositiva es un figure semántico -->
+            <figure class="carousel-slide">
+              <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=600&h=400&fit=crop" alt="Persona trabajando en laptop">
+              <figcaption>1. Trabajo Remoto</figcaption>
+            </figure>
+            <figure class="carousel-slide">
+              <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&h=400&fit=crop" alt="Código en pantalla oscura">
+              <figcaption>2. Desarrollo Web</figcaption>
+            </figure>
+            <figure class="carousel-slide">
+              <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=600&h=400&fit=crop" alt="Diseño creativo en progreso">
+              <figcaption>3. Diseño Creativo</figcaption>
+            </figure>
+            <figure class="carousel-slide">
+              <img src="https://images.unsplash.com/photo-1555421689-4922d56ae479?w=600&h=400&fit=crop" alt="Servidor de datos">
+              <figcaption>4. Infraestructura</figcaption>
+            </figure>
+            <figure class="carousel-slide">
+              <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&h=400&fit=crop" alt="Matriz de código binario">
+              <figcaption>5. Programación</figcaption>
+            </figure>
+          </div>
+          
+          <!-- Controles de navegación del carrusel -->
+          <div class="carousel-controls">
+            <button id="carouselPrev" class="carousel-btn" aria-label="Imagen anterior">◀ Anterior</button>
+            <button id="carouselNext" class="carousel-btn" aria-label="Imagen siguiente">Siguiente ▶</button>
+          </div>
+        </div>
+        
+        <!-- -------------------------------------------------------------------------
+             GRID DE GALERÍA: Layout de miniaturas
+             Columnas: 4 en desktop grande, 3 en desktop/tablet, 2 en móvil.
+             ------------------------------------------------------------------------- -->
+        <h3 class="gallery-grid-title">Grid de Miniaturas</h3>
+        <div class="gallery-grid">
+          <figure class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=300&h=200&fit=crop" alt="Laptop en escritorio minimalista">
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1504384308090-c54be3855833?w=300&h=200&fit=crop" alt="Reunión de equipo">
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=300&h=200&fit=crop" alt="Tecnología futurista">
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=300&h=200&fit=crop" alt="Estudiantes colaborando">
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=300&h=200&fit=crop" alt="Oficina moderna">
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=300&h=200&fit=crop" alt="Lluvia de ideas">
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1504384308090-c54be3855833?w=300&h=200&fit=crop" alt="Trabajo colaborativo">
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=300&h=200&fit=crop" alt="Presentación profesional">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================================
+         SECCIÓN SERVICIOS: Tabla semántica de datos
+         Uso completo de table, caption, thead, tbody, tfoot, th, td.
+         ============================================================================ -->
+    <section id="servicios" class="services-section">
+      <div class="container">
+        <h2 class="section-title">Tabla de Servicios</h2>
+        <p class="section-subtitle">Ejemplo de tabla semántica completa con estilos</p>
+        
+        <!-- 
+          TABLE: Tabla de datos estructurada
+          - caption: título/descripción de la tabla
+          - thead: encabezados de columna
+          - tbody: cuerpo con los datos
+          - tfoot: fila de resumen (totales, promedios, etc.)
+          - scope="col": indica que el th es encabezado de columna (accesibilidad)
+        -->
+        <table class="services-table">
+          <caption>Planes de Servicio Web y su Comparativa</caption>
+          <thead>
+            <tr>
+              <th scope="col">Servicio</th>
+              <th scope="col">Básico</th>
+              <th scope="col">Profesional</th>
+              <th scope="col">Enterprise</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Diseño Responsive</th>
+              <td>✅ Incluido</td>
+              <td>✅ Incluido</td>
+              <td>✅ Incluido</td>
+            </tr>
+            <tr>
+              <th scope="row">Páginas</th>
+              <td>1 Landing</td>
+              <td>5 páginas</td>
+              <td>Ilimitadas</td>
+            </tr>
+            <tr>
+              <th scope="row">Animaciones JS</th>
+              <td>❌ No</td>
+              <td>✅ Básicas</td>
+              <td>✅ Avanzadas</td>
+            </tr>
+            <tr>
+              <th scope="row">SEO Básico</th>
+              <td>✅ Incluido</td>
+              <td>✅ Optimizado</td>
+              <td>✅ Estratégico</td>
+            </tr>
+            <tr>
+              <th scope="row">Soporte</th>
+              <td>Email</td>
+              <td>Email + Chat</td>
+              <td>24/7 Dedicado</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">Precio Mensual</th>
+              <td>$99</td>
+              <td>$299</td>
+              <td>$799</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============================================================================
+         SECCIÓN CONTACTO: Formulario semántico completo
+         Uso de form, fieldset, legend, label, input (varios tipos), textarea, button submit.
+         ============================================================================ -->
+    <section id="contacto" class="contact-section">
+      <div class="container">
+        <h2 class="section-title">Formulario de Contacto</h2>
+        <p class="section-subtitle">Ejemplo completo de formulario semántico con validación</p>
+        
+        <!-- 
+          FORM: Formulario de contacto
+          - action="#": simula envío (en producción sería una URL de backend)
+          - method="POST": método HTTP para enviar datos
+          - novalidate: desactivamos validación nativa para control con JS (opcional, aquí la dejamos activa)
+        -->
+        <form class="contact-form" action="#" method="POST">
+          
+          <!-- FIELDSET + LEGEND: Agrupa campos relacionados con título descriptivo -->
+          <fieldset class="form-group">
+            <legend>Información Personal</legend>
+            
+            <div class="form-row">
+              <!-- 
+                Cada campo tiene:
+                - label vinculada con for="id_del_input" (accesibilidad)
+                - input con type apropiado (email valida formato, tel abre teclado numérico en móvil)
+                - required: validación nativa del navegador
+                - placeholder: sugerencia visual (no reemplaza al label)
+              -->
+              <div class="form-field">
+                <label for="nombre">Nombre Completo</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan Pérez" required>
+              </div>
+              
+              <div class="form-field">
+                <label for="email">Correo Electrónico</label>
+                <input type="email" id="email" name="email" placeholder="Ej: juan@email.com" required>
+              </div>
+            </div>
+            
+            <div class="form-row">
+              <div class="form-field">
+                <label for="telefono">Teléfono</label>
+                <input type="tel" id="telefono" name="telefono" placeholder="Ej: +34 612 345 678">
+              </div>
+              
+              <div class="form-field">
+                <label for="fecha">Fecha Preferida</label>
+                <input type="date" id="fecha" name="fecha">
+              </div>
+            </div>
+          </fieldset>
+          
+          <fieldset class="form-group">
+            <legend>Detalles del Proyecto</legend>
+            
+            <div class="form-field">
+              <label for="tipo">Tipo de Proyecto</label>
+              <!-- SELECT: menú desplegable de opciones -->
+              <select id="tipo" name="tipo" required>
+                <option value="" disabled selected>Selecciona una opción</option>
+                <option value="landing">Landing Page</option>
+                <option value="ecommerce">Tienda E-commerce</option>
+                <option value="blog">Blog / CMS</option>
+                <option value="webapp">Aplicación Web</option>
+                <option value="otro">Otro</option>
+              </select>
+            </div>
+            
+            <div class="form-field">
+              <label for="presupuesto">Rango de Presupuesto</label>
+              <!-- Input tipo range con min, max, step -->
+              <input type="range" id="presupuesto" name="presupuesto" min="500" max="10000" step="500" value="2500"
+                     oninput="document.getElementById('presupuestoValor').textContent = '$' + this.value">
+              <output id="presupuestoValor" class="range-output">$2500</output>
+            </div>
+            
+            <div class="form-field">
+              <label for="mensaje">Mensaje Detallado</label>
+              <!-- TEXTAREA: campo de texto multilinea -->
+              <textarea id="mensaje" name="mensaje" rows="5" placeholder="Describe tu proyecto, objetivos, y cualquier requerimiento especial..." required></textarea>
+            </div>
+            
+            <!-- CHECKBOX: opciones múltiples -->
+            <div class="form-field checkbox-group">
+              <label>Servicios Adicionales (Selecciona los que apliquen):</label>
+              <div class="checkbox-options">
+                <label class="checkbox-label">
+                  <input type="checkbox" name="servicios" value="seo"> SEO Optimization
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" name="servicios" value="hosting"> Hosting + Dominio
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" name="servicios" value="maintenance"> Mantenimiento Mensual
+                </label>
+              </div>
+            </div>
+            
+            <!-- RADIO: selección única obligatoria -->
+            <div class="form-field radio-group">
+              <label>¿Cómo nos conociste?</label>
+              <div class="radio-options">
+                <label class="radio-label">
+                  <input type="radio" name="referencia" value="google" required> Google
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="referencia" value="redes"> Redes Sociales
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="referencia" value="referido"> Referido
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="referencia" value="otro"> Otro
+                </label>
+              </div>
+            </div>
+          </fieldset>
+          
+          <!-- Botones del formulario -->
+          <div class="form-actions">
+            <!-- type="submit": envía el formulario -->
+            <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
+            <!-- type="reset": limpia todos los campos -->
+            <button type="reset" class="btn btn-outline">Limpiar Formulario</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================================
+       FOOTER: Pie de página semántico
+       Contiene información de copyright, enlaces secundarios y créditos.
+       ============================================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>ExamenWeb</h3>
+          <p>Plantilla educativa diseñada para demostrar conocimientos de
+             HTML semántico, CSS responsivo y JavaScript interactivo.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Enlaces Rápidos</h3>
+          <ul class="footer-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#proyectos">Proyectos</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Tecnologías Usadas</h3>
+          <ul class="footer-links">
+            <li>HTML5 Semántico</li>
+            <li>CSS3 Grid + Flexbox</li>
+            <li>JavaScript Vanilla</li>
+            <li>Media Queries</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- ADDRESS: etiqueta semántica para información de contacto -->
+      <address class="footer-address">
+        <p>© 2026 ExamenWeb. Creado para fines educativos.</p>
+      </address>
+    </div>
+  </footer>
+
+  <!-- ============================================================================
+       SCRIPTS: Carga de JavaScript al final del body
+       Estrategia: colocar scripts al final permite que el HTML se renderice primero,
+       mejorando el tiempo de carga percibido (First Contentful Paint).
+       ============================================================================ -->
+  <script src="script.js"></script>
+
+</body>
+</html>
